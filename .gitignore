@@ -1,6 +1,6 @@
 # Unity .gitignore Template
 # Source: https://github.com/github/gitignore/blob/main/Unity.gitignore
-# Last synced: 2025-12-18
+# Base template: 2025-12-18; upstream additions checked 2026-12-12
 # License: CC0-1.0
 #
 # This template is maintained from the github/gitignore repository
@@ -51,6 +51,7 @@ ExportedObj/
 *.csproj
 *.unityproj
 *.sln
+*.slnx
 *.suo
 *.tmp
 *.user
@@ -105,3 +106,36 @@ InitTestScene*.unity*
 
 # Auto-generated scenes by play mode tests
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
+
+# Unity generated scene dependency cache
+/[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Local Unity crash and scene recovery files
+/[Aa]ssets/_Recovery/
+/[Aa]ssets/_Recovery.meta
+/[Cc]rash[Dd]umps/
+*.dmp
+
+# Local IDE settings (keep team-shared settings elsewhere if needed)
+/.idea/
+/.vscode/
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local environment secrets and signing credentials
+.env
+.env.*
+!.env.example
+!.env.template
+*.keystore
+*.jks
+*.pfx
+*.p12
+
+# VR-Limb: private participant recordings and experiment results
+# Store raw participant data in these folders, outside Assets.
+/ExperimentData/
+/ParticipantData/
