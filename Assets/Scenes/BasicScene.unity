@@ -723,26 +723,14 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 988027692}
-  - component: {fileID: 988027691}
+  - component: {fileID: 988027693}
   m_Layer: 0
-  m_Name: voice manager
+  m_Name: VoiceManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &988027691
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 988027690}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fbf38e2cc404ac54d8ccae796fcb1a0c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::VoiceCommandTest
 --- !u!4 &988027692
 Transform:
   m_ObjectHideFlags: 0
@@ -758,6 +746,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &988027693
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 988027690}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6c4279ac7ccb564a920adb78a69e7ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VoiceThumbInput
+  thumbController: {fileID: 1307429798}
+  minimumConfidence: 1
 --- !u!1 &1056082561
 GameObject:
   m_ObjectHideFlags: 0
@@ -1276,8 +1278,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1307429794}
   - component: {fileID: 1307429796}
-  - component: {fileID: 1307429795}
   - component: {fileID: 1307429797}
+  - component: {fileID: 1307429798}
   m_Layer: 0
   m_Name: ThumbPivot
   m_TagString: Untagged
@@ -1301,20 +1303,6 @@ Transform:
   - {fileID: 1103161052}
   m_Father: {fileID: 1056082562}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1307429795
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1307429793}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bb4ecce3f7dc8df47ba4998514d2cc4f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ExtraLimbController
-  flexionRange: -100
-  abductionRange: 20
 --- !u!114 &1307429796
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1340,6 +1328,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VoiceLimbInputSource
   lerpSpeed: 5
+  currentInput: {x: 0, y: 0}
+  targetInput: {x: 0, y: 0}
+--- !u!114 &1307429798
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1307429793}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb4ecce3f7dc8df47ba4998514d2cc4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ExtraLimbController
+  thumbCapsule: {fileID: 1103161052}
+  swapAxes: 0
+  flexionRange: -60
+  abductionRange: 20
+  rotationSpeed: 120
 --- !u!1001 &1398008344
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1832,6 +1839,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5121a1f19c07e914f9a6771303c78d3b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ContinuousVoiceActivation
+  appVoiceExperience: {fileID: 0}
 --- !u!1 &2092139007
 GameObject:
   m_ObjectHideFlags: 0
